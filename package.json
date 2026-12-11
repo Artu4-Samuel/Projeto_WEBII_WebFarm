@@ -16,5 +16,19 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": ""
+  "description": "",
+  "devDependencies": {
+    "jest" : {
+    "testMatch": [
+      "**/__tests__/**/*.steps.js",
+      "**/?(*.)+(spec|test).js"
+    ]
+  }
+},
+    "jest-cucumber": "^4.5.0"
+  }
+  
+
+
+  
 }
