@@ -11,32 +11,40 @@ const ProdutorRural = sequelize.define('ProdutorRural', {
     type: DataTypes.STRING,
     allowNull: false
   },
-  cpf_cnpj: {
+  cpf: {
     type: DataTypes.STRING,
     allowNull: false,
     unique: true
   },
-  tipo_pessoa: {
-    type: DataTypes.STRING
-  },
-  data_nascimento: {
-    type: DataTypes.DATEONLY
-  },
-  cell: {
-    type: DataTypes.STRING
+  telefone: {
+    type: DataTypes.STRING,
+    allowNull: true
   },
   email: {
-    type: DataTypes.STRING
+    type: DataTypes.STRING,
+    allowNull: false,
+    unique: true,
+    validate: {
+      isEmail: true
+    }
   },
-  endereco: {
-    type: DataTypes.STRING
+  password_hash: {
+    type: DataTypes.STRING,
+    allowNull: false
   },
-  data_cadastro: {
-    type: DataTypes.DATEONLY
+  role: {
+    type: DataTypes.STRING,
+    allowNull: false,
+    defaultValue: 'FAZENDEIRO'
   },
-  sexo: {
-    type: DataTypes.STRING
+  active: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: true
   }
+}, {
+  tableName: 'produtores_rurais',
+  timestamps: true
 });
 
 module.exports = ProdutorRural;

@@ -1,3 +1,18 @@
+const express = require('express');
+const router = express.Router();
+const FazendaController = require('../controllers/FazendaController');
+const autenticar = require('../middlewares/authenticate');
+const permitir = require('../middlewares/authorize');
+
+router.get('/', autenticar, FazendaController.listarTodas);
+router.get('/:id', autenticar, FazendaController.buscarPorId);
+router.post('/', autenticar, permitir('FAZENDEIRO', 'ADMIN'), FazendaController.criar);
+router.put('/:id', autenticar, permitir('FAZENDEIRO', 'ADMIN'), FazendaController.atualizar);
+router.delete('/:id', autenticar, permitir('FAZENDEIRO', 'ADMIN'), FazendaController.deletar);
+
+module.exports = router;
+
+
 const express = require("express");
 const cors = require("cors");
 const {

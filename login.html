@@ -1,42 +1,98 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-   <head>
-    <meta charset="UTF-8">
-    <title>Fazenda</title>
-    <link rel="Stylesheet" href="login.css">
-   </head>
-  
-  <body>
-     <div class="tela">
-      <div class="fundo">
-        <div class="card">
-          <div class="logo">
-            <h3>WebFarm</h3>
-          </div>
-          
-          <input type="text"id="usuario"placeholder="usuario"><br>
-          <input type="text"id="senha"placeholder="senha">
-          
-          <button onclick="entrar()">acessar</button>
-         
-          <div class="link">esqueceu a senha? </div>
-    </div>  
-    </div>
-    </div>
-    </div>
-    
-    <script>
-      function entrar() {
-          var user = document.getElementById("usuario").value;
-          var senha = document.getElementById("senha").value;
-      
-          if(user === "F" && senha === "123") {
-              window.location.href = "fazenda.html";
-          } else {
-              alert("Usuário ou senha incorretos!");
-          }
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>WebFarm - Login e Cadastro</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="container">
+    <h2 id="titulo-form">Entrar no WebFarm</h2>
+
+    <!-- Formulário de Login -->
+    <form id="form-login">
+      <input type="email" id="login-email" placeholder="E-mail" required>
+      <input type="password" id="login-senha" placeholder="Senha" required>
+      <button type="submit">Entrar</button>
+      <p><a href="#" onclick="alternarFormulario()">Não tem conta? Cadastre-se como Fazendeiro</a></p>
+    </form>
+
+    <!-- Formulário de Cadastro de Fazendeiro -->
+    <form id="form-cadastro" style="display: none;">
+      <input type="text" id="cad-nome" placeholder="Nome completo" required>
+      <input type="text" id="cad-cpf" placeholder="CPF" required>
+      <input type="text" id="cad-telefone" placeholder="Telefone">
+      <input type="email" id="cad-email" placeholder="E-mail" required>
+      <input type="password" id="cad-senha" placeholder="Senha" required>
+      <button type="submit">Cadastrar</button>
+      <p><a href="#" onclick="alternarFormulario()">Já possui conta? Fazer login</a></p>
+    </form>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:3000/api/auth';
+
+    function alternarFormulario() {
+      const loginForm = document.getElementById('form-login');
+      const cadForm = document.getElementById('form-cadastro');
+      const titulo = document.getElementById('titulo-form');
+
+      if (loginForm.style.display === 'none') {
+        loginForm.style.display = 'block';
+        cadForm.style.display = 'none';
+        titulo.innerText = 'Entrar no WebFarm';
+      } else {
+        loginForm.style.display = 'none';
+        cadForm.style.display = 'block';
+        titulo.innerText = 'Cadastrar Fazendeiro';
       }
-    </script>
-    
-  </body>
+    }
+
+    // Cadastro efetivo no banco
+    document.getElementById('form-cadastro').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const dados = {
+        nome: document.getElementById('cad-nome').value,
+        cpf: document.getElementById('cad-cpf').value,
+        telefone: document.getElementById('cad-telefone').value,
+        email: document.getElementById('cad-email').value,
+        password: document.getElementById('cad-senha').value
+      };
+
+      const resposta = await fetch(`${API_URL}/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dados)
+      });
+
+      const resultado = await resposta.json();
+      alert(resultado.message);
+      if (resposta.ok) alternarFormulario();
+    });
+
+    // Login real via API + JWT
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const dados = {
+        email: document.getElementById('login-email').value,
+        password: document.getElementById('login-senha').value
+      };
+
+      const resposta = await fetch(`${API_URL}/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dados)
+      });
+
+      const resultado = await resposta.json();
+      if (resposta.ok) {
+        localStorage.setItem('webfarm_token', resultado.token);
+        localStorage.setItem('webfarm_usuario', JSON.stringify(resultado.usuario));
+        window.location.href = 'fazenda.html';
+      } else {
+        alert(resultado.message || 'Erro ao fazer login');
+      }
+    });
+  </script>
+</body>
 </html>
