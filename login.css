@@ -1,0 +1,41 @@
+body {
+  font-family: Arial;
+  background-color: #daa6c0;
+  text-align: center;
+}
+
+h1 {
+  margin: 50px;
+}
+
+.bloco {
+  width: 700px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4,4fr);
+  gap: 10px;
+}
+
+
+.tile {
+  background: #d13080;
+  color: aliceblue;
+  padding: 30px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+
+.maior {
+  grid-column: span 2;
+  padding: 50px 10px;
+}
+
+
+.roxo {
+  background: #8e5ccf;
+}
+
+.vermelho {
+  background: #c51616;
+}
